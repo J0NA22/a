@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+    <!-- SEO -->
+    <title>Para ti 🌼</title>
+    <meta name="description" content="Un pequeño detalle con flores amarillas para alguien especial.">
+    <meta name="theme-color" content="#FFF8E7">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Flores 🌼">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════
+         CAPA DE PARTÍCULAS — Pétalos flotantes
+         ═══════════════════════════════════════════════════════ -->
+    <div id="particles-layer" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         PANTALLA INICIAL (INTRO)
+         Modifica los textos directamente en CONFIG.TEXTS (script.js)
+         ═══════════════════════════════════════════════════════ -->
+    <section id="intro-screen" role="main">
+        <!-- Flores decorativas de fondo -->
+        <div class="intro-flower-decor top-left" aria-hidden="true">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="8" fill="#5C3D1E"/>
+                <ellipse cx="30" cy="12" rx="7" ry="12" fill="#FFD54F"/>
+                <ellipse cx="30" cy="48" rx="7" ry="12" fill="#FFD54F"/>
+                <ellipse cx="12" cy="30" rx="12" ry="7" fill="#FFD54F"/>
+                <ellipse cx="48" cy="30" rx="12" ry="7" fill="#FFD54F"/>
+                <ellipse cx="17" cy="17" rx="7" ry="12" fill="#FFDE59" transform="rotate(-45 17 17)"/>
+                <ellipse cx="43" cy="17" rx="7" ry="12" fill="#FFDE59" transform="rotate(45 43 17)"/>
+                <ellipse cx="17" cy="43" rx="7" ry="12" fill="#FFDE59" transform="rotate(45 17 43)"/>
+                <ellipse cx="43" cy="43" rx="7" ry="12" fill="#FFDE59" transform="rotate(-45 43 43)"/>
+            </svg>
+        </div>
+        <div class="intro-flower-decor top-right" aria-hidden="true">
+            <svg width="50" height="50" viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="7" fill="#5C3D1E"/>
+                <ellipse cx="30" cy="14" rx="6" ry="11" fill="#F5C542"/>
+                <ellipse cx="30" cy="46" rx="6" ry="11" fill="#F5C542"/>
+                <ellipse cx="14" cy="30" rx="11" ry="6" fill="#F5C542"/>
+                <ellipse cx="46" cy="30" rx="11" ry="6" fill="#F5C542"/>
+                <ellipse cx="18" cy="18" rx="6" ry="10" fill="#FFD54F" transform="rotate(-45 18 18)"/>
+                <ellipse cx="42" cy="18" rx="6" ry="10" fill="#FFD54F" transform="rotate(45 42 18)"/>
+                <ellipse cx="18" cy="42" rx="6" ry="10" fill="#FFD54F" transform="rotate(45 18 42)"/>
+                <ellipse cx="42" cy="42" rx="6" ry="10" fill="#FFD54F" transform="rotate(-45 42 42)"/>
+            </svg>
+        </div>
+        <div class="intro-flower-decor bottom-left" aria-hidden="true">
+            <svg width="45" height="45" viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="6" fill="#5C3D1E"/>
+                <ellipse cx="30" cy="15" rx="5" ry="10" fill="#FFD54F"/>
+                <ellipse cx="30" cy="45" rx="5" ry="10" fill="#FFD54F"/>
+                <ellipse cx="15" cy="30" rx="10" ry="5" fill="#FFD54F"/>
+                <ellipse cx="45" cy="30" rx="10" ry="5" fill="#FFD54F"/>
+            </svg>
+        </div>
+        <div class="intro-flower-decor bottom-right" aria-hidden="true">
+            <svg width="55" height="55" viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="7" fill="#5C3D1E"/>
+                <ellipse cx="30" cy="13" rx="6" ry="11" fill="#FFDE59"/>
+                <ellipse cx="30" cy="47" rx="6" ry="11" fill="#FFDE59"/>
+                <ellipse cx="13" cy="30" rx="11" ry="6" fill="#FFDE59"/>
+                <ellipse cx="47" cy="30" rx="11" ry="6" fill="#FFDE59"/>
+                <ellipse cx="18" cy="18" rx="6" ry="10" fill="#FFD54F" transform="rotate(-45 18 18)"/>
+                <ellipse cx="42" cy="18" rx="6" ry="10" fill="#FFD54F" transform="rotate(45 42 18)"/>
+                <ellipse cx="18" cy="42" rx="6" ry="10" fill="#FFD54F" transform="rotate(45 18 42)"/>
+                <ellipse cx="42" cy="42" rx="6" ry="10" fill="#FFD54F" transform="rotate(-45 42 42)"/>
+            </svg>
+        </div>
+
+        <!-- Contenido principal del intro -->
+        <h1 class="intro-title">Para ti 🌼</h1>
+        <p class="intro-subtitle">Hay cosas que quisiera poder darte en persona...</p>
+        <button class="intro-btn" id="intro-btn" aria-label="Comenzar la experiencia">
+            Hay algo que quiero mostrarte →
+        </button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         OVERLAY DE NOTAS — Las notas se generan dinámicamente
+         ═══════════════════════════════════════════════════════ -->
+    <div id="notes-overlay" aria-live="polite"></div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         PANTALLA DE RECHAZO
+         Usa la imagen 'images/rejection.jpg'
+         ═══════════════════════════════════════════════════════ -->
+    <section id="rejection-screen" aria-label="Pantalla de rechazo">
+        <div class="rejection-content">
+            <img class="rejection-image" src="images/rejection.jpg" alt="Ramo marchito">
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         ESCENA DEL RAMO
+         ═══════════════════════════════════════════════════════ -->
+    <section id="bouquet-scene">
+        <!-- Capa de fotos (polaroids) — detrás del ramo -->
+        <div class="photos-layer" aria-label="Fotografías personales"></div>
+
+        <!-- Contenedor del ramo -->
+        <div class="bouquet-wrapper">
+            <div class="bouquet-container">
+                <!-- Los tallos se generan dinámicamente -->
+                <div class="stems-group"></div>
+
+                <!-- Lazo del ramo -->
+                <div class="ribbon" aria-hidden="true">
+                    <div class="ribbon-loop left"></div>
+                    <div class="ribbon-loop right"></div>
+                    <div class="ribbon-center"></div>
+                    <div class="ribbon-tail left"></div>
+                    <div class="ribbon-tail right"></div>
+                </div>
+
+                <!-- Las flores y hojas se generan dinámicamente por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         CONTROLES FLOTANTES
+         ═══════════════════════════════════════════════════════ -->
+    <nav id="controls" aria-label="Controles del ramo">
+        <button class="ctrl-btn" id="add-gerbera-btn" aria-label="Agregar gerbera">+ Gerbera</button>
+        <button class="ctrl-btn" id="add-tulip-btn" aria-label="Agregar tulipán">+ Tulipán</button>
+        <button class="ctrl-btn" id="add-mixed-btn" aria-label="Agregar flores mixtas">+ Flores</button>
+        <button class="ctrl-btn" id="add-bulk-btn" aria-label="Agregar muchas flores">Agregar muchas 🌼</button>
+    </nav>
+
+    <!-- Botón de viento (esquina superior derecha) -->
+    <button id="wind-btn" aria-label="Activar o desactivar viento">Viento: OFF</button>
+
+    <!-- Botón de música (esquina superior izquierda) -->
+    <button id="music-btn" aria-label="Reproducir música">♪ Música</button>
+
+    <!-- Botón DEBUG (solo visible si CONFIG.DEBUG = true) -->
+    <button id="debug-btn" aria-label="Reiniciar experiencia (debug)">🔄 Reset (Debug)</button>
+
+    <!-- Script principal -->
+    <script src="script.js?v=2"></script>
+</body>
+</html>
